@@ -4,4 +4,4 @@
 
 ## Start service
 
-* From System | Startup
+* From System | Startup page, <kbd>Enable</kbd> and <kbd>Start</kbd> service
