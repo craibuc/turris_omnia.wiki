@@ -1,6 +1,7 @@
 Welcome to the turris_omnia wiki!
 
 Topics:
-
-* [OpenVPN](OpenVPN)
+* [ssh](ssh)
 * [miniDLNA](miniDLNA)
+* [OpenVPN](OpenVPN)
+* [transmission](transmission)
