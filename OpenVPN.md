@@ -15,11 +15,11 @@ password
 ~~~
 <kbd>CTRL</kbd>+<kbd>d</kbd> to save and exit
 
-### Copy certificate and key file
+### Copy certificate and key files from local machine to Turris
 
 ~~~bash
-$ ca.crt
-$ ta.key
+user@local:~$ scp ca.crt root@192.168.1.1:/etc/openvpn/net.torguard/ca.crt
+user@local:~$ scp ta.key root@192.168.1.1:/etc/openvpn/net.torguard/ta.key
 ~~~
 
 ### Create openvpn configuration
