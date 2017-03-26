@@ -20,9 +20,9 @@ root@turris:~# umount /dev/sdb1
 ### Format
 
 ~~~bash
-root@turris:~# mkfs.ext3 /dev/sdb1
+root@turris:~# mkfs.ext3 /dev/sdb1 -L NEW_LABEL
 mke2fs 1.42.12 (29-Aug-2014)
-/dev/sdb1 contains a vfat file system labelled 'VOLUME_LABEL'
+/dev/sdb1 contains a vfat file system labelled 'OLD_LABEL'
 Proceed anyway? (y,n) y
 Creating filesystem with 7621344 4k blocks and 1908736 inodes
 Filesystem UUID: 5e7f5135-c923-4ec5-b6b4-17e76908b4c0
