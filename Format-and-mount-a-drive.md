@@ -44,6 +44,8 @@ root@turris:~# mount /dev/sdb1 /mnt/usb_drive
 ### Access
 ~~~bash
 root@turris:~# cd /mnt/usb_drive
+root@turris:~# ls -al
+drwx------    2 root     root         16384 Mar 26 10:48 lost+found/
 ~~~
 
 ## Reference
