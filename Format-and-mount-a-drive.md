@@ -37,3 +37,14 @@ Writing superblocks and filesystem accounting information: done
 ~~~
 
 ### Mount
+~~~bash
+root@turris:~# mount /dev/sdb1 /mnt/usb_drive
+~~~
+
+### Access
+~~~bash
+root@turris:~# cd /mnt/usb_drive
+~~~
+
+## Reference
+* [Linux and Unix mount and umount](http://www.computerhope.com/unix/umount.htm)
