@@ -17,6 +17,11 @@ Copy the sparsebundle to router:
 $ rsync -avE <machine_name>_<MAC address>.sparsebundle /Volumes/Qbackup/
 ~~~
 
+Tell Time Machine to use your virtual drive for backups:
+~~~bash
+$ sudo tmutil setdestination /Volumes/TimeMachine
+~~~
+
 Enable remote-disk support:
 ~~~bash
 $ defaults write com.apple.systempreferences TMShowUnsupportedNetworkVolumes 1
@@ -27,3 +32,5 @@ References:
 * [Turn Your NAS Or Windows Share Into A Time Machine Backup ](http://www.makeuseof.com/tag/turn-nas-windows-share-time-machine-backup/)
 * [How to setup Time Machine with your NETGEAR router](https://kb.netgear.com/21360/How-to-setup-Time-Machine-with-your-NETGEAR-router)
 * [How to setup your QNAP NAS with Apple Time Machine](https://wiki.qnap.com/wiki/How_to_setup_your_QNAP_NAS_with_Apple_Time_Machine)
+* [Time Machine backups on SMB share](http://blog.xemantic.com/2008/04/timemachine-backups-on-smb-share.html)
+
