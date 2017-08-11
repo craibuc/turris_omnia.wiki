@@ -33,4 +33,6 @@ References:
 * [How to setup Time Machine with your NETGEAR router](https://kb.netgear.com/21360/How-to-setup-Time-Machine-with-your-NETGEAR-router)
 * [How to setup your QNAP NAS with Apple Time Machine](https://wiki.qnap.com/wiki/How_to_setup_your_QNAP_NAS_with_Apple_Time_Machine)
 * [Time Machine backups on SMB share](http://blog.xemantic.com/2008/04/timemachine-backups-on-smb-share.html)
-
+* [HowTo: Make Ubuntu a Perfect Mac File Server and Time Machine Volume](https://kremalicious.com/ubuntu-as-mac-file-server-and-time-machine-volume/)
+* [Does OpenWRT support: AFP, HFS+ FileSystem, TimeMachine?](https://forum.openwrt.org/viewtopic.php?id=22840)
+* [Time Capsule on OpenWRT (Apple File Protocol Server with Time Machine Support)](https://wiki.openwrt.org/doc/howto/timemachine)
