@@ -1,0 +1,29 @@
+# Create a sparse image
+
+* Time Machine will only write to HFS drives, and this virtual drive is one.
+* Unlike other virtual drives, a sparse image only grows when you add information to it – so it will only take up space on your networked drive as needed.
+* You can set a maximum size for your sparse image, effectively capping how much of your network drive’s space Time Machine will ever take up.
+
+Create image that is a combination of the machine's name and its MAC address:
+~~~bash
+$ cd ~/Desktop
+$ HN=`hostname | cut -f1 -d.`
+$ MA=`ifconfig en0 | egrep ether | sed "s|:||g" | cut -f2 -d' '`
+$ hdiutil create -size 350g -type SPARSEBUNDLE -fs "HFS+J" -volname "TM_$HN" $HN\_$MA.sparsebundle 
+~~~
+
+Copy the sparsebundle to router:
+~~~bash
+$ rsync -avE <machine_name>_<MAC address>.sparsebundle /Volumes/Qbackup/
+~~~
+
+Enable remote-disk support:
+~~~bash
+$ defaults write com.apple.systempreferences TMShowUnsupportedNetworkVolumes 1
+~~~
+
+References:
+
+* [Turn Your NAS Or Windows Share Into A Time Machine Backup ](http://www.makeuseof.com/tag/turn-nas-windows-share-time-machine-backup/)
+* [How to setup Time Machine with your NETGEAR router](https://kb.netgear.com/21360/How-to-setup-Time-Machine-with-your-NETGEAR-router)
+* [How to setup your QNAP NAS with Apple Time Machine](https://wiki.qnap.com/wiki/How_to_setup_your_QNAP_NAS_with_Apple_Time_Machine)
