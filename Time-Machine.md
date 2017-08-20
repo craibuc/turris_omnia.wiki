@@ -4,7 +4,11 @@ Create a Time Capsule that is compatible with OS X's Time Machine, that is acces
 # Instructions
 ## Create a network share
 
-## ssh to Omnia
+Follow the [instructions to create a network share](https://github.com/craibuc/turris_omnia/wiki/Network-Share).
+
+## Create a folder to contain the Time Capsules on the RAID device.
+
+### ssh to Omnia
 
 ~~~bash
 $ ssh root@192.168.1.1
@@ -20,8 +24,8 @@ BusyBox v1.25.1 (2017-06-20 23:41:24 CEST) built-in shell (ash)
 
 root@turris:~# 
 ~~~
-## Create a folder to contain the Time Capsules on the RAID device.
 
+### create folder
 ~~~bash
 root@turris:~# cd /mnt/raid
 root@turris:/mnt/raid# mkdir Time Capsules
