@@ -1,0 +1,1 @@
+Instructions to create a network shared on the Turris Omnia router.
