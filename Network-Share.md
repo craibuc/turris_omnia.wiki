@@ -9,7 +9,7 @@ From the Services menu, select Network Shares:
 
 ## ssh
 
-Edit `/etc/config/`
+Edit `/etc/config/samba`
 
 ~~~bash
 root@turris:~# cat /etc/config/samba
