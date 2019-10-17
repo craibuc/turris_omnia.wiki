@@ -5,8 +5,8 @@ Identify devices (`/dev/sd?`):
 lsblk
 
 NAME         MAJ:MIN RM  SIZE RO TYPE  MOUNTPOINT
-sda            8:0    0  3.7T  0 disk              <-- device 1
-sdb            8:16   0  3.7T  0 disk              <-- device 2
+sda            8:0    0  3.7T  0 disk              <-- device 0
+sdb            8:16   0  3.7T  0 disk              <-- device 1
 mtdblock0     31:0    0    1M  0 disk  
 mtdblock1     31:1    0    7M  0 disk  
 mmcblk0      179:0    0  7.3G  0 disk  
@@ -18,18 +18,18 @@ mmcblk0rpmb  179:24   0    4M  0 disk
 
 In this example:
 
-- [device 1] = `sda`
-- [device 2] = `sdb`
+- [device 0] = `sda`
+- [device 1] = `sdb`
 
 Disable NCQ:
 ~~~bash
-echo 1 > /sys/block/[device 1]/device/queue_depth
-echo 1 > /sys/block/[device 2]/device/queue_depth 
+echo 1 > /sys/block/[device 0]/device/queue_depth
+echo 1 > /sys/block/[device 1]/device/queue_depth 
 ~~~
 
 Create array:
 ~~~bash
-mdadm --create --verbose /dev/md0 --level=mirror --raid-devices=2 /dev/[device 1] /dev/[device 2]
+mdadm --create --verbose /dev/md0 --level=mirror --raid-devices=2 /dev/[device 0] /dev/[device 1]
 ~~~
 
 Monitor status:
@@ -65,16 +65,18 @@ Mount drive by adding a section to `/etc/config/fstab`:
 # cat /etc/config/fstab
 config mount
 	option enabled '1'
-	option uuid '[UUID]'  <-- choose uuid OR device
-	option device '/dev/md0'  <-- choose uuid OR device
+#	option uuid '[UUID]'  <-- choose uuid OR device
+#	option device '/dev/md0'  <-- choose uuid OR device
 	option target '/mnt/raid'
 ~~~
+
+Enable `uuid` or `device` section, not both.
 
 Adjust `/etc/rc.local`:
 ~~~bash
 # RAID fix
+echo 1 > /sys/block/[device 0]/device/queue_depth
 echo 1 > /sys/block/[device 1]/device/queue_depth
-echo 1 > /sys/block/[device 2]/device/queue_depth
 # /fix
 
 # start RAID array
@@ -86,7 +88,7 @@ exit 0
 
 # force RAID after OS upgrade
 ~~~bash
-mdadm --assemble --force /dev/md0 /dev/sdb /dev/sdc
+mdadm --assemble --force /dev/md0 /dev/[device 0] /dev/[device 1]
 ~~~
 
 ## Rebuild
