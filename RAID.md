@@ -16,6 +16,11 @@ mmcblk0boot1 179:16   0    4M  1 disk
 mmcblk0rpmb  179:24   0    4M  0 disk  
 ~~~
 
+In this example:
+
+- [device 1] = `sda`
+- [device 2] = `sdb`
+
 Disable NCQ:
 ~~~bash
 echo 1 > /sys/block/[device 1]/device/queue_depth
@@ -60,15 +65,16 @@ Mount drive by adding a section to `/etc/config/fstab`:
 # cat /etc/config/fstab
 config mount
 	option enabled '1'
-	option uuid '[UUID]'
+	option uuid '[UUID]'  <-- choose uuid OR device
+	option device '/dev/md0'  <-- choose uuid OR device
 	option target '/mnt/raid'
 ~~~
 
 Adjust `/etc/rc.local`:
 ~~~bash
 # RAID fix
-echo 1 > /sys/block/sda/device/queue_depth
-echo 1 > /sys/block/sdb/device/queue_depth
+echo 1 > /sys/block/[device 1]/device/queue_depth
+echo 1 > /sys/block/[device 2]/device/queue_depth
 # /fix
 
 # start RAID array
@@ -76,6 +82,11 @@ mdadm --assemble --scan
 
 # existing code
 exit 0
+~~~
+
+# force RAID after OS upgrade
+~~~bash
+mdadm --assemble --force /dev/md0 /dev/sdb /dev/sdc
 ~~~
 
 ## Rebuild
