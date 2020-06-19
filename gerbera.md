@@ -1,4 +1,5 @@
 # Installation
+Steps to install the [Gerbera](http://docs.gerbera.io/en/latest/index.html), UPnP media server.
 
 ## Luci
 Go to System > Software
