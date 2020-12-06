@@ -12,6 +12,16 @@ Welcome to the turris_omnia wiki!
 
 * Create a [LXC container](https://docs.turris.cz/geek/lxc/lxc/)
 
+### Access container from router
+
+```bash
+# connect to router
+ssh root@192.168.1.1
+
+# attach container
+lxc-attach ubuntu_focal
+```
+
 ### Enable ssh access
 
 [How to Enable SSH on Ubuntu 18.04](https://linuxize.com/post/how-to-enable-ssh-on-ubuntu-18-04/)
