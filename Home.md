@@ -1,5 +1,15 @@
 Welcome to the turris_omnia wiki!
 
+## Bash 
+
+```bash
+# IP address
+hostname -I
+
+# find files that contain text matching 'pattern'
+grep -rnw '/path/to/somewhere/' -e 'pattern'
+```
+
 ## Router
 
 * [ssh](ssh)
