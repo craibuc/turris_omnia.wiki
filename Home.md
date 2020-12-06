@@ -26,5 +26,5 @@ grep -rnw '/path/to/somewhere/' -e 'pattern'
 #### Others
 * [OpenVPN](OpenVPN)
 * [transmission](transmission)
-* [LXC](Linux-Container-(LXC))
+* [Linux Container (LXC)](Linux-Container-(LXC))
 
