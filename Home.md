@@ -15,7 +15,7 @@ grep -rnw '/path/to/somewhere/' -e 'pattern'
 
 ## OpenWRT
 
-* [Universal-Configuration-Interface-(UCI)]
+* [Universal-Configuration-Interface-(UCI)](Universal-Configuration-Interface-(UCI))
 
 ### Packages
 
