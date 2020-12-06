@@ -19,7 +19,7 @@ Welcome to the turris_omnia wiki!
 ssh root@192.168.1.1
 
 # attach container
-lxc-attach ubuntu_focal
+lxc-attach <container_name>
 ```
 
 ### Enable ssh access
@@ -31,7 +31,7 @@ lxc-attach ubuntu_focal
 ssh root@192.168.1.1
 
 # attach container
-lxc-attach ubuntu_focal
+lxc-attach <container_name>
 
 # install ssh pacakge
 sudo apt update
@@ -55,8 +55,11 @@ exit
 Follow `Ubuntu Armv7 (armhf)` instructions from [Emby Server for Linux](https://emby.media/linux-server.html):
 ```bash
 # ssh to container
+ssh root@192.168.X.Y
 # or
 # ssh to router, then attach container
+ssh root@192.168.X.1
+lxc-attach <container_name>
 
 # download package
 wget https://github.com/MediaBrowser/Emby.Releases/releases/download/4.5.3.0/emby-server-deb_4.5.3.0_armhf.deb
