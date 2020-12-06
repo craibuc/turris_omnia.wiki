@@ -9,14 +9,23 @@ hostname -I
 # find files that contain text matching 'pattern'
 grep -rnw '/path/to/somewhere/' -e 'pattern'
 ```
-
-## Router
+## Linux
 
 * [ssh](ssh)
+
+## OpenWRT
+
+* [Unified Configuration Interface (UIC)](https://openwrt.org/docs/techref/uci)
+
+### Packages
+
+#### DLNA
 * [miniDLNA](miniDLNA) - a DLNA server
+* [gerbera](gerbera) - a DLNA server
+
+#### Others
 * [OpenVPN](OpenVPN)
 * [transmission](transmission)
-* [gerbera](gerbera) - a DLNA server
 
 ## LXC (LinuX Container)
 
